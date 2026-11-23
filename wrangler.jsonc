@@ -1,0 +1,17 @@
+// Cloudflare Workers: the site in web/ plus worker/index.js (server-rendered pages, legacy redirects, sitemap, 404).
+// `npm run dev` serves it at http://localhost:8803, `npm run deploy` publishes it.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mydogfood",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "keep_names": false,
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    // Files in web/ are served as they are; the Worker answers everything that is not a file, plus the home.
+    "run_worker_first": ["/"]
+  }
+  // Once the domain is decided, canonical URLs and the sitemap should use it instead of the request's origin:
+  // "vars": { "SITE_ORIGIN": "https://example.com" }
+}
