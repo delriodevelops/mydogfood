@@ -3,6 +3,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mydogfood",
+  "account_id": "0f27cd36f05f919351fd61c78cff45f0",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "keep_names": false,
