@@ -6,7 +6,9 @@
   "description": "¿Puede comer esto mi perro? Guía en español de alimentos humanos para perros.",
   "scripts": {
     "dev": "wrangler dev --port 8803",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "build:pages": "node tools/build-pages.mjs",
+    "deploy:pages": "node tools/build-pages.mjs && wrangler pages deploy .pages --project-name mydogfood --branch main"
   },
   "devDependencies": {
     "wrangler": "^4"
